@@ -2,10 +2,10 @@ import SelectionContainer from '@/components/SelectionContainer';
 import TestContainer from '@/components/TestContainer';
 import { useUpdateDisplay } from '@/hooks/useUpdateDisplay';
 
-import { ImageBackground, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
-const backgroundImagePath = require('../assets/images/pattern_600.png')
-// const backgroundImagePathAlt = require('../assets/images/pattern_1000.png')
+import backgroundImagePath from '@/assets/images/pattern_600.png';
+
 
 const MainAppContent = () => {
 // const MainAppContent = ({resetTest, renderKey}:{resetTest:() => void, renderKey:number}) => {
@@ -13,28 +13,28 @@ const MainAppContent = () => {
       setResetSelection } = useUpdateDisplay();
 
    return (
-       <ImageBackground source={backgroundImagePath} imageStyle={{width:600}} resizeMode='cover' style={styles.background} >
+      <View style={styles.container}>
+         <Image style={styles.background} source={backgroundImagePath} />
          <View style={styles.innerContainer}>
             {isActive ?
                <TestContainer selectedCount={selectedCount} resetApp={resetApp} questions={questions} totalCount={questions.length} reset={reset} setResetTest={setResetTest} /> :
                <SelectionContainer completeSelection={completeSelection} tense={tense} verb={verb} applyFilter={applyFilter} resetApp={resetApp} reset={reset} setResetSelection={setResetSelection} />
             }
          </View>
-       </ImageBackground>
+       </View>
    );
 }
 
 export default MainAppContent;
 
 const styles = StyleSheet.create({
-   // container: {
-   //    flex: 1
-   // },
+   container: {
+      width: '100%', position: 'relative', flex: 1, overflowX: 'hidden', height: '100%', justifyContent: 'flex-end'
+   },
    background: {
-      flex: 1, overflowX: 'hidden', height: '100%', justifyContent: 'flex-end'
-      // height:200, width:200
+      position:'absolute', inset: 0, height: '100%', objectFit: 'cover'
    },
    innerContainer: {
       height: '92%', width: '100%', backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24
-   }
+   },
 })
