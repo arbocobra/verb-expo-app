@@ -1,18 +1,28 @@
 // https://docs.expo.dev/guides/using-eslint/
-const { defineConfig } = require('eslint/config');
-const expoConfig = require("eslint-config-expo/flat");
+import expoConfig from 'eslint-config-expo/flat.js';
+import { defineConfig } from 'eslint/config';
+// import { defineConfig } from 'eslint/config';
 
-module.exports = defineConfig([
-  expoConfig,
-  {
-    settings: {
-      'import/resolver': {
-        typescript: {
-          alwaysTryTypes: true,
-          project: './tsconfig.json',
-        },
+// const { defineConfig } = require('eslint/config');
+// const expoConfig = require("eslint-config-expo/flat");
+
+export default defineConfig([
+   expoConfig,
+   {
+      // plugins: {
+      //    'react-hooks': reactHooks,
+      // },
+      rules: {
+         'react-hooks/exhaustive-deps': 'warn',
       },
-    },
-    ignores: ['dist/*'],
-  },
+      settings: {
+         'import/resolver': {
+            typescript: {
+               alwaysTryTypes: true,
+               project: './tsconfig.json',
+            },
+         },
+      },
+      ignores: ['dist/*'],
+   },
 ]);

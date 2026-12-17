@@ -37,17 +37,19 @@ export const useTestStatus = (totalCount, selectedCount, reset, setResetTest) =>
       if (isFinal) {
          console.log('is final ', results);
       }
-   }, [isFinal]);
+   }, [isFinal, results]);
 
    useEffect(() => {
-      const indexArray = Array.from({ length: totalCount }, (_, i) => i);
-      for (let i = indexArray.length - 1; i > 0; i--) {
-         const j = Math.floor(Math.random() * (i + 1));
-         [indexArray[i], indexArray[j]] = [indexArray[j], indexArray[i]];
+      if (questionIndexArray.length === 0) {
+         const indexArray = Array.from({ length: totalCount }, (_, i) => i);
+         for (let i = indexArray.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indexArray[i], indexArray[j]] = [indexArray[j], indexArray[i]];
+         }
+         if (selectedCount) setQuestionIndexArray(indexArray.slice(0, selectedCount));
+         else setQuestionIndexArray(indexArray);
       }
-      if (selectedCount) setQuestionIndexArray(indexArray.slice(0, selectedCount));
-      else setQuestionIndexArray(indexArray);
-   }, [selectedCount]);
+   }, [selectedCount, totalCount, questionIndexArray]);
 
    const resetTestState = () => {
       setCurrentCount(1);
