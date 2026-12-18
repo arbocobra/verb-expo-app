@@ -9,6 +9,7 @@ export const useUpdateDisplay = () => {
    const [reset, setReset] = useState(false);
    const [resetTest, setResetTest] = useState(false);
    const [resetSelection, setResetSelection] = useState(false);
+   const [isResetting, setIsResetting] = useState(false);
 
    const resetDisplay = () => {
       setDisplayActive(false);

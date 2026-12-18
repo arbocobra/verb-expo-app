@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 
+const initialResults = { correct: [], incorrect: [] };
+
 export const useTestStatus = (totalCount, selectedCount, reset, setResetTest) => {
    const [currentCount, setCurrentCount] = useState(1);
-   const [results, setResults] = useState({ correct: [], incorrect: [] });
+   const [results, setResults] = useState(initialResults);
    const [isFinal, setIsFinal] = useState(false);
    const [questionIndexArray, setQuestionIndexArray] = useState([]);
    const [testActive, setTestActive] = useState(true);
+   const [modalActive, setModalActive] = useState(false);
 
    const handleResponse = (isCorrectAnswer, val) => {
       let countRef = currentCount;
@@ -25,19 +28,22 @@ export const useTestStatus = (totalCount, selectedCount, reset, setResetTest) =>
       }
    };
 
+   const launchModal = () => {
+      setModalActive(true);
+   };
+
+   const closeModal = () => {
+      setModalActive(false);
+   };
+
    const exitTest = () => {
+      setModalActive(false);
       setTestActive(false);
    };
 
    useEffect(() => {
       if (currentCount > 0 && currentCount === selectedCount) setIsFinal(true);
    }, [currentCount, selectedCount]);
-
-   useEffect(() => {
-      if (isFinal) {
-         console.log('is final ', results);
-      }
-   }, [isFinal, results]);
 
    useEffect(() => {
       if (questionIndexArray.length === 0) {
@@ -53,7 +59,7 @@ export const useTestStatus = (totalCount, selectedCount, reset, setResetTest) =>
 
    const resetTestState = () => {
       setCurrentCount(1);
-      setResults({ correct: [], incorrect: [] });
+      setResults(initialResults);
       setIsFinal(false);
       setQuestionIndexArray([]);
       setTestActive(true);
@@ -66,5 +72,15 @@ export const useTestStatus = (totalCount, selectedCount, reset, setResetTest) =>
       }
    }, [reset]);
 
-   return { currentCount, handleResponse, testActive, questionIndexArray, results, exitTest };
+   return {
+      currentCount,
+      handleResponse,
+      testActive,
+      questionIndexArray,
+      results,
+      exitTest,
+      modalActive,
+      launchModal,
+      closeModal,
+   };
 };

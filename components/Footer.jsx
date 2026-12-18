@@ -8,7 +8,6 @@ const Footer = ({ questionCount, currentCount, exitTest }) => {
    const { theme } = useTheme();
    return (
       <View style={[styles.container, { backgroundColor: theme.secondary }]}>
-         {/* <Text style={styles.text}>Footer</Text> */}
          <Text style={styles.text}>
             {' '}
             {currentCount} / {questionCount}{' '}
@@ -29,10 +28,9 @@ const styles = StyleSheet.create({
       alignContent: 'center',
       alignItems: 'center',
       width: '100%',
-      padding: 10,
-      borderBottomLeftRadius: 20,
-      borderBottomRightRadius: 20,
-      boxShadow: '0px 4px 6px -1px rgba(0, 0, 0, 0.4)',
+      paddingHorizontal: 25,
+      padding: 20,
+      boxShadow: 'inset 0 3px 7px -1px rgba(0, 0, 0, 0.2)',
    },
    text: { fontSize: 18, fontWeight: 600 },
    button: { borderRadius: 8, paddingVertical: 5, paddingHorizontal: 10 },

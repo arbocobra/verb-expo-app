@@ -6,7 +6,7 @@ import Hints from './Hints';
 import QuestionCard from './QuestionCard';
 import Response from './Response';
 
-const Question = ({ question, handleResponse, currentQuestionCount, resetApp }) => {
+const Question = ({ question, handleResponse, currentQuestionCount }) => {
    const QUESTION = useQuestionFormat(question, currentQuestionCount);
    const { resultId, handleSubmit } = useSubmitResponse(QUESTION, handleResponse);
 
@@ -33,15 +33,10 @@ export default Question;
 
 const styles = StyleSheet.create({
    container: {
-      // height: 'auto',
-      // width: '100%',
-      // display: 'flex',
-      // flexDirection: 'column',
-      padding: 20,
+      paddingVertical: 45,
+      paddingHorizontal: 30,
       alignContent: 'center',
       flex: 1,
-      backgroundColor: 'white',
-      boxShadow: '0px 4px 6px -1px rgba(0, 0, 0, 0.4)',
    },
    text: {
       fontSize: 18,

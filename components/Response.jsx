@@ -101,10 +101,10 @@ const styles = StyleSheet.create({
    },
    // buttonText: { color: 'white', fontSize: 18, fontWeight: 600 },
    buttonContainer: {
-      padding: 5,
+      padding: 7,
       borderRadius: 7,
       borderWidth: 1,
-      borderColor: '#cbcbcb',
+      borderColor: '#d4d4d4',
       backgroundColor: '#efefef',
       marginLeft: 10,
    },

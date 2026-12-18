@@ -22,12 +22,12 @@ const Hints = ({ QUESTION }) => {
          <View style={styles.hintRow}>
             <GestureDetector gesture={tapHintA}>
                <View style={[styles.buttonContainer, { backgroundColor: theme.tertiary }]}>
-                  <Text style={styles.text}>Hint 1</Text>
+                  <Text style={styles.text}>HINT</Text>
                </View>
             </GestureDetector>
             <GestureDetector gesture={tapHintB}>
                <View style={[styles.buttonContainer, { backgroundColor: theme.tertiary }]}>
-                  <Text style={styles.text}>Hint 2</Text>
+                  <Text style={styles.text}>HINT</Text>
                </View>
             </GestureDetector>
          </View>
@@ -48,11 +48,13 @@ const styles = StyleSheet.create({
       alignContent: 'center',
       width: '30%',
       height: 50,
+      borderRadius: 5,
+      boxShadow: '0px 0px 5px 0px rgba(0, 0, 0, 0.2)',
    },
    hintContainer: { marginBottom: -1, justifyContent: 'center' },
    text: {
       fontSize: 18,
-      fontWeight: 600,
+      fontWeight: 700,
       textAlign: 'center',
    },
    arrow: {
